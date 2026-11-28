@@ -14,7 +14,9 @@ Format basat en [Keep a Changelog](https://keepachangelog.com/) i
 - Recompenses: no demana `/rewards/{id}/media` si `has_image` és fals
   (evita 404 pintats com a CORS al catàleg).
 - Porte del prototipo hasta `cc67750`: paquetes de rutas, tipo del error
-  y el alta de comercio se abre con sesión iniciada. No incluye `3ad1bf4`.
+  y el alta de comercio se abre con sesión iniciada.
+- Porte hasta `3ad1bf4`: en «Validar vals», un 429 `too_many_attempts`
+  avisa y cuenta el tiempo. La recogida de premios no tiene ruta ni menú.
 
 ---
 

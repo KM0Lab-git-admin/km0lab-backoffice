@@ -8,8 +8,9 @@ export type ValidarResult =
   | { ok: true; bescanvi: Bescanvi }
   | {
       ok: false;
-      motiu: "no_trobat" | "ja_utilitzat" | "cancelat";
+      motiu: "no_trobat" | "ja_utilitzat" | "cancelat" | "blocked";
       bescanvi?: Bescanvi;
+      retryAfterSeconds?: number;
     };
 
 export type ValsFiltres = {
@@ -72,6 +73,21 @@ export const valsComercService = {
         }
       }
       if (err.status === 403) return { ok: false, motiu: "no_trobat" };
+      if (err.status === 429) {
+        const body = err.detail as
+          | { detail?: { code?: string; retry_after_seconds?: number } }
+          | undefined;
+        const inner = body?.detail;
+        if (inner?.code === "too_many_attempts") {
+          const seconds = inner.retry_after_seconds;
+          return {
+            ok: false,
+            motiu: "blocked",
+            retryAfterSeconds:
+              typeof seconds === "number" && seconds > 0 ? seconds : 60,
+          };
+        }
+      }
       throw err;
     }
   },

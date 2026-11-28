@@ -7,14 +7,17 @@ import { toast } from "sonner";
 import { CheckCircle2, Copy, Ticket, XCircle } from "lucide-react";
 
 import { useLang } from "@/contexts/LangContext";
-import type { Bescanvi } from "@/types/backoffice";
-import { valsComercService } from "@/services/valsComercService";
+import {
+  valsComercService,
+  type ValidarResult,
+} from "@/services/valsComercService";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ErrorState } from "@/components/backoffice/ErrorState";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   InputOTP,
   InputOTPGroup,
@@ -62,16 +65,15 @@ function formatEuros(n: number, lang: string): string {
 }
 
 type Filtre = "tots" | "pendent" | "pagat";
-type ValidacioResultat =
-  | { ok: true; bescanvi: Bescanvi }
-  | { ok: false; motiu: "no_trobat" | "ja_utilitzat" | "cancelat" };
 
 export default function Vals() {
   const { t, lang } = useLang();
   const qc = useQueryClient();
   const [cobrament, setCobrament] = useState<Filtre>("tots");
   const [query, setQuery] = useState("");
-  const [resultat, setResultat] = useState<ValidacioResultat | null>(null);
+  const [resultat, setResultat] = useState<ValidarResult | null>(null);
+  const [blockedUntil, setBlockedUntil] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
 
   const schema = useMemo(
     () =>
@@ -107,12 +109,31 @@ export default function Vals() {
     onSuccess: (r) => {
       setResultat(r);
       if (r.ok) {
+        setBlockedUntil(null);
         toast.success(t("vals.validar.toast.ok"));
         form.reset({ codi: "" });
         void qc.invalidateQueries({ queryKey: ["vals"] });
+        return;
       }
+      if (r.motiu === "blocked") {
+        const seconds = r.retryAfterSeconds ?? 60;
+        setBlockedUntil(Date.now() + seconds * 1000);
+        return;
+      }
+      setBlockedUntil(null);
     },
   });
+
+  useEffect(() => {
+    if (!blockedUntil) return;
+    const tick = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(tick);
+  }, [blockedUntil]);
+
+  const secondsRemaining = blockedUntil
+    ? Math.max(0, Math.ceil((blockedUntil - now) / 1000))
+    : 0;
+  const blocked = secondsRemaining > 0;
 
   useEffect(() => {
     if (resultat && !resultat.ok) {
@@ -222,6 +243,8 @@ export default function Vals() {
                     <FormControl>
                       <InputOTP
                         maxLength={5}
+                        disabled={blocked || validar.isPending}
+                        aria-label={t("vals.validar.card.title")}
                         value={field.value}
                         onChange={field.onChange}
                         containerClassName="justify-start"
@@ -243,7 +266,7 @@ export default function Vals() {
               <div className="flex flex-wrap items-center gap-3">
                 <Button
                   type="submit"
-                  disabled={validar.isPending}
+                  disabled={validar.isPending || blocked}
                   className="min-w-40"
                 >
                   {t("vals.validar.action")}
@@ -254,6 +277,7 @@ export default function Vals() {
                   onClick={() => {
                     form.reset({ codi: "" });
                     setResultat(null);
+                    setBlockedUntil(null);
                   }}
                 >
                   {t("vals.validar.reset")}
@@ -292,7 +316,26 @@ export default function Vals() {
             </div>
           ) : null}
 
-          {resultat && !resultat.ok ? (
+          {blocked ? (
+            <Alert variant="destructive">
+              <AlertDescription>
+                <p>
+                  {t("deliveries.validation.blocked").replace(
+                    "{minutes}",
+                    String(Math.ceil(secondsRemaining / 60)),
+                  )}
+                </p>
+                <p role="timer" className="mt-2 font-mono font-semibold tabular-nums">
+                  {t("deliveries.validation.countdown").replace(
+                    "{time}",
+                    `${Math.floor(secondsRemaining / 60)}:${String(secondsRemaining % 60).padStart(2, "0")}`,
+                  )}
+                </p>
+              </AlertDescription>
+            </Alert>
+          ) : null}
+
+          {resultat && !resultat.ok && resultat.motiu !== "blocked" ? (
             <div className="flex items-start gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-4">
               <XCircle className="mt-0.5 h-5 w-5 flex-none text-destructive" aria-hidden />
               <p className="text-sm text-foreground">

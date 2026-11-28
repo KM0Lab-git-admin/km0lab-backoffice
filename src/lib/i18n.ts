@@ -2825,6 +2825,8 @@ export const messages = {
   "origen.card.subtitle": { ca: "Altes per forma d’entrar", es: "Altas por forma de entrar", en: "Sign-ups by method" },
   "origen.card.empty": { ca: "Encara no hi ha cap alta", es: "Todavía no hay ninguna alta", en: "No sign-ups yet" },
   "origen.card.error": { ca: "No s’han pogut carregar les altes.", es: "No se han podido cargar las altas.", en: "Sign-ups could not be loaded." },
+  "deliveries.validation.blocked": { ca: "Massa intents. Torna-ho a provar d'aquí a {minutes} minuts.", es: "Demasiados intentos. Vuelve a probar dentro de {minutes} minutos.", en: "Too many attempts. Try again in {minutes} minutes." },
+  "deliveries.validation.countdown": { ca: "Temps restant: {time}", es: "Tiempo restante: {time}", en: "Time remaining: {time}" },
 } satisfies Record<string, Dict>;
 
 
