@@ -2,6 +2,7 @@
   "$docs": "Contrato Lovable → km0lab-backoffice. Ver docs/SYNC-FROM-LOVABLE.md. include: globs relativos al repo Lovable. exclude: nunca se copian. locked: destinos de producto (API real, env, auth, mappers, types wire); el sync se niega a sobrescribirlos. Un path acabado en / bloquea el directorio entero. Al conectar un service real a km0lab-api, añádelo a locked en el mismo commit.",
   "sourceRepo": "KM0Lab-git-admin/km0lab-backoffice-lovable",
   "sourceRef": "main",
+  "portedCommit": "cc67750",
   "defaultSourceDir": "../km0lab-backoffice-lovable",
   "include": [
     "src/components/**",

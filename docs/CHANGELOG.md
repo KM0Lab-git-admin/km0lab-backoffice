@@ -13,6 +13,8 @@ Format basat en [Keep a Changelog](https://keepachangelog.com/) i
 ### Fixed
 - Recompenses: no demana `/rewards/{id}/media` si `has_image` és fals
   (evita 404 pintats com a CORS al catàleg).
+- Porte del prototipo hasta `cc67750`: paquetes de rutas, tipo del error
+  y el alta de comercio se abre con sesión iniciada. No incluye `3ad1bf4`.
 
 ---
 
