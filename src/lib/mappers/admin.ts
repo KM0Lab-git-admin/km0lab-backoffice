@@ -153,11 +153,7 @@ export function accioFromApi(a: ApiPointAction): AccioPunts {
 export function accioToApi(input: AccioPuntsInput): Record<string, unknown> {
   const idiomaOrigen = normalizeLang(input.idiomaOrigen);
   const nomI18n = seedI18n(input.nom, idiomaOrigen, input.nomI18n);
-  const descripcioI18n = seedI18n(
-    input.descripcio,
-    idiomaOrigen,
-    input.descripcioI18n,
-  );
+  const descripcioI18n = seedI18n(input.descripcio, idiomaOrigen, input.descripcioI18n);
   return {
     type: ACCIO_TIPUS_TO_API[input.tipus],
     name: pickPlain(nomI18n, idiomaOrigen, input.nom),
@@ -239,7 +235,7 @@ export function recompensaFromApi(r: ApiReward): Recompensa {
     imatgeUrl:
       r.has_image === false
         ? undefined
-        : cacheBustedMediaUrl(r.image_url, r.updated_at) ?? undefined,
+        : (cacheBustedMediaUrl(r.image_url, r.updated_at) ?? undefined),
     tipus: RECOMPENSA_TIPUS_FROM_API[r.type] ?? "producte",
     puntsNecessaris: r.points_required,
     valor: r.value ?? undefined,
@@ -256,11 +252,7 @@ export function recompensaFromApi(r: ApiReward): Recompensa {
 export function recompensaToApi(input: RecompensaInput): Record<string, unknown> {
   const idiomaOrigen = normalizeLang(input.idiomaOrigen);
   const nomI18n = seedI18n(input.nom, idiomaOrigen, input.nomI18n);
-  const descripcioI18n = seedI18n(
-    input.descripcio,
-    idiomaOrigen,
-    input.descripcioI18n,
-  );
+  const descripcioI18n = seedI18n(input.descripcio, idiomaOrigen, input.descripcioI18n);
   return {
     name: pickPlain(nomI18n, idiomaOrigen, input.nom),
     description: pickPlain(descripcioI18n, idiomaOrigen, input.descripcio),
@@ -307,10 +299,7 @@ const ESTAT_FROM_API: Record<string, ComercEstat> = {
   rejected: "rebutjat",
 };
 
-export function comercAdminFromShop(
-  shop: ApiShop,
-  nPromocionsActives = 0,
-): ComercAdmin {
+export function comercAdminFromShop(shop: ApiShop, nPromocionsActives = 0): ComercAdmin {
   return {
     id: shop.id,
     poblacioId: shop.town_id,
@@ -403,9 +392,7 @@ export function veiFromResident(r: ApiResident): VeiPrograma {
   return {
     id: r.id,
     poblacioId: r.town_id ?? "",
-    nom:
-      r.name ??
-      ([r.first_name, r.last_name].filter(Boolean).join(" ") || r.slug),
+    nom: r.name ?? ([r.first_name, r.last_name].filter(Boolean).join(" ") || r.slug),
     puntsAcumulats: r.points,
     nivell: Math.max(1, Math.floor(r.points / 500) + 1),
     escanejos,
@@ -508,13 +495,13 @@ export function bescanviFromApi(
     importAplicat: r.amount_applied ?? undefined,
     importPagatNum: parseImport(r.amount_applied) ?? parseImport(r.amount),
     pagamentEstat:
-      flux === "val_qr" && r.status === "used"
-        ? r.payment_id
-          ? "pagat"
-          : "pendent"
-        : undefined,
+      flux === "val_qr" && r.status === "used" ? (r.payment_id ? "pagat" : "pendent") : undefined,
     pagamentId: r.payment_id ?? undefined,
     dataLliurament: r.delivered_at ?? undefined,
+    enviamentNom: r.ship_name ?? undefined,
+    enviamentAdreca: r.ship_address ?? undefined,
+    enviamentTalla: r.ship_size ?? undefined,
+    enviamentTelefon: r.ship_phone ?? undefined,
     historial,
   };
 }
@@ -561,9 +548,7 @@ export function bescanviResumFromApi(
 // —— Admin me / stats / town config ——
 
 export function adminMeFromUser(user: ApiUser, town?: ApiTown | null): AdminMe {
-  const bust = town?.updated_at
-    ? `?v=${encodeURIComponent(town.updated_at)}`
-    : "";
+  const bust = town?.updated_at ? `?v=${encodeURIComponent(town.updated_at)}` : "";
   const logo = absoluteMediaUrl(town?.logo_url);
   return {
     id: user.id,
@@ -618,9 +603,7 @@ export function configFromTown(town: ApiTown): PoblacioConfig {
   };
 }
 
-export function configToTownUpdate(
-  input: PoblacioConfigInput,
-): Record<string, unknown> {
+export function configToTownUpdate(input: PoblacioConfigInput): Record<string, unknown> {
   return {
     entity_name: input.entitatNom,
     entity_type: ENTITAT_TO_API[input.entitatTipus],

@@ -2167,6 +2167,18 @@ export const messages = {
     es: "Fecha de entrega",
     en: "Delivered at",
   },
+  "bescanvis.detall.enviamentNom": {
+    ca: "Nom de l'enviament",
+    es: "Nombre del envío",
+    en: "Shipping name",
+  },
+  "bescanvis.detall.enviamentAdreca": {
+    ca: "Adreça",
+    es: "Dirección",
+    en: "Address",
+  },
+  "bescanvis.detall.enviamentTalla": { ca: "Talla", es: "Talla", en: "Size" },
+  "bescanvis.detall.enviamentTelefon": { ca: "Telèfon", es: "Teléfono", en: "Phone" },
   "bescanvis.detall.historial": { ca: "Historial d'estats", es: "Historial de estados", en: "Status history" },
   "bescanvis.detall.historialEmpty": {
     ca: "Encara no hi ha canvis d'estat",

@@ -199,6 +199,10 @@ export type ApiRedemption = {
   amount_applied: string | null;
   payment_id: string | null;
   delivered_at: string | null;
+  ship_name?: string | null;
+  ship_address?: string | null;
+  ship_size?: string | null;
+  ship_phone?: string | null;
   requested_at: string;
   is_fake: boolean;
   events: ApiRedemptionEvent[];

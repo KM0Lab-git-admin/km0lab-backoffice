@@ -83,6 +83,7 @@
     "src/components/backoffice/FitxaForm.tsx",
     "src/components/backoffice/PromocioForm.tsx",
     "src/components/backoffice/RecompensaForm.tsx",
+    "src/pages/Bescanvis.tsx",
     "src/pages/Login.tsx",
     "src/pages/ElMeuQR.tsx",
     "src/routes/merchant.tsx",

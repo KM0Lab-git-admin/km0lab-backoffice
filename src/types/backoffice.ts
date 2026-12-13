@@ -47,13 +47,7 @@ export type VeiIdentity = {
   lastUsedAt: string | null;
 };
 
-export type AccioTipus =
-  | "registre"
-  | "escaneig"
-  | "web"
-  | "esdeveniment"
-  | "compra"
-  | "altre";
+export type AccioTipus = "registre" | "escaneig" | "web" | "esdeveniment" | "compra" | "altre";
 
 export type AccioTop = {
   id: string;
@@ -73,7 +67,6 @@ export type BescanviResum = {
   emoji: string;
 };
 
-
 // Admin · Accions de punts (llistat + alta/edició)
 export type AccioPuntsTipus =
   | "registre"
@@ -86,7 +79,6 @@ export type AccioPuntsTipus =
   | "personalitzada"
   | "invitacio_persona"
   | "invitacio_negoci";
-
 
 export type CooldownUnitat = "dies" | "setmanes" | "mesos";
 
@@ -126,12 +118,7 @@ export type EsdevenimentOption = { id: string; nom: string };
 
 // Admin · Recompenses (catàleg + alta/edició)
 export type RecompensaTipus =
-  | "descompte"
-  | "saldo"
-  | "producte"
-  | "servei"
-  | "marxandatge"
-  | "experiencia";
+  "descompte" | "saldo" | "producte" | "servei" | "marxandatge" | "experiencia";
 
 export type RecompensaEstat = "activa" | "inactiva" | "esgotada";
 
@@ -161,12 +148,7 @@ export type Recompensa = {
 export type RecompensaInput = Omit<Recompensa, "id" | "poblacioId">;
 
 // Admin · Comerços (llistat + alta/invitació)
-export type ComercEstat =
-  | "pendent_validar"
-  | "esperant_comerc"
-  | "actiu"
-  | "inactiu"
-  | "rebutjat";
+export type ComercEstat = "pendent_validar" | "esperant_comerc" | "actiu" | "inactiu" | "rebutjat";
 
 export type ComercAdmin = {
   id: string;
@@ -240,7 +222,6 @@ export type VeiPrograma = {
   identities: VeiIdentity[];
 };
 
-
 // Admin · Configuració de la població
 export type EntitatTipus = "ajuntament" | "privada";
 export type IdiomaDefecte = "ca" | "es" | "en";
@@ -309,6 +290,10 @@ export type Bescanvi = {
   dataPagament?: string;
   // lliurament
   dataLliurament?: string;
+  enviamentNom?: string;
+  enviamentAdreca?: string;
+  enviamentTalla?: string;
+  enviamentTelefon?: string;
   historial?: BescanviHist[];
 };
 
@@ -345,6 +330,3 @@ export type DeuteComerc = {
   importPendent: number;
   importPagatHistoric: number;
 };
-
-
-

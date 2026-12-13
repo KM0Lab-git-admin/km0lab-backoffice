@@ -139,11 +139,9 @@ function formatRef(id: string): string {
   return `BSC-${num.padStart(6, "0")}`;
 }
 
-const tipusKey = (t: RecompensaTipus): MessageKey =>
-  `bescanvis.tipus.${t}` as MessageKey;
+const tipusKey = (t: RecompensaTipus): MessageKey => `bescanvis.tipus.${t}` as MessageKey;
 
-const estatKey = (e: BescanviEstat): MessageKey =>
-  `bescanvis.estat.${e}` as MessageKey;
+const estatKey = (e: BescanviEstat): MessageKey => `bescanvis.estat.${e}` as MessageKey;
 
 function estatBadgeClass(estat: BescanviEstat): string {
   switch (estat) {
@@ -237,9 +235,7 @@ export default function BescanvisPage() {
   const [tipus, setTipus] = useState<RecompensaTipus | "tots">("tots");
   const [estat, setEstat] = useState<BescanviEstat | "tots">("tots");
   const [comercId, setComercId] = useState<string | "tots">("tots");
-  const [pagament, setPagament] = useState<
-    "tots" | "pendent" | "pagat" | "no_aplica"
-  >("tots");
+  const [pagament, setPagament] = useState<"tots" | "pendent" | "pagat" | "no_aplica">("tots");
   const [desde, setDesde] = useState("");
   const [fins, setFins] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -251,7 +247,8 @@ export default function BescanvisPage() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return bescanvis.filter((b) => {
-      if (q && !b.usuariNom.toLowerCase().includes(q) && !formatRef(b.id).toLowerCase().includes(q)) return false;
+      if (q && !b.usuariNom.toLowerCase().includes(q) && !formatRef(b.id).toLowerCase().includes(q))
+        return false;
       if (tipus !== "tots" && b.recompensaTipus !== tipus) return false;
       if (estat !== "tots" && b.estat !== estat) return false;
       if (comercId !== "tots" && b.comercId !== comercId) return false;
@@ -267,7 +264,7 @@ export default function BescanvisPage() {
     });
   }, [bescanvis, query, tipus, estat, comercId, pagament, desde, fins]);
 
-  const selected = selectedId ? bescanvis.find((b) => b.id === selectedId) ?? null : null;
+  const selected = selectedId ? (bescanvis.find((b) => b.id === selectedId) ?? null) : null;
   const poblacioNom = meQ.data?.poblacioNom ?? "";
 
   const invalidate = () => {
@@ -321,8 +318,7 @@ export default function BescanvisPage() {
   const kpiPendents = useMemo(
     () =>
       bescanvis.filter(
-        (b) =>
-          b.estat !== "utilitzat" && b.estat !== "entregat" && b.estat !== "cancel·lat",
+        (b) => b.estat !== "utilitzat" && b.estat !== "entregat" && b.estat !== "cancel·lat",
       ).length,
     [bescanvis],
   );
@@ -344,15 +340,16 @@ export default function BescanvisPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
-          {t("bescanvis.title")}
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{t("bescanvis.title")}</h1>
         <p className="max-w-3xl text-sm text-muted-foreground md:text-base">
           {t("bescanvis.subtitle").replace("{poblacio}", poblacioNom)}
         </p>
       </header>
 
-      <Tabs value={tab} onValueChange={(v) => setTab(v as "bescanvis" | "lliuraments" | "pagaments")}>
+      <Tabs
+        value={tab}
+        onValueChange={(v) => setTab(v as "bescanvis" | "lliuraments" | "pagaments")}
+      >
         <TabsList>
           <TabsTrigger value="bescanvis">{t("bescanvis.tabs.bescanvis")}</TabsTrigger>
           <TabsTrigger value="lliuraments">{t("bescanvis.tabs.lliuraments")}</TabsTrigger>
@@ -394,7 +391,10 @@ export default function BescanvisPage() {
                       aria-label={t("bescanvis.search.placeholder")}
                     />
                   </div>
-                  <Select value={tipus} onValueChange={(v) => setTipus(v as RecompensaTipus | "tots")}>
+                  <Select
+                    value={tipus}
+                    onValueChange={(v) => setTipus(v as RecompensaTipus | "tots")}
+                  >
                     <SelectTrigger aria-label={t("bescanvis.filter.tipus")}>
                       <SelectValue />
                     </SelectTrigger>
@@ -407,7 +407,10 @@ export default function BescanvisPage() {
                       ))}
                     </SelectContent>
                   </Select>
-                  <Select value={estat} onValueChange={(v) => setEstat(v as BescanviEstat | "tots")}>
+                  <Select
+                    value={estat}
+                    onValueChange={(v) => setEstat(v as BescanviEstat | "tots")}
+                  >
                     <SelectTrigger aria-label={t("bescanvis.filter.estat")}>
                       <SelectValue />
                     </SelectTrigger>
@@ -505,9 +508,7 @@ export default function BescanvisPage() {
                           <TableHead>{t("bescanvis.col.referencia")}</TableHead>
                           <TableHead>{t("bescanvis.col.usuari")}</TableHead>
                           <TableHead>{t("bescanvis.col.premi")}</TableHead>
-                          <TableHead className="text-right">
-                            {t("bescanvis.col.punts")}
-                          </TableHead>
+                          <TableHead className="text-right">{t("bescanvis.col.punts")}</TableHead>
                           <TableHead>{t("bescanvis.col.dataSolicitud")}</TableHead>
                           <TableHead>{t("bescanvis.col.estat")}</TableHead>
                           <TableHead>{t("bescanvis.col.comerc")}</TableHead>
@@ -553,9 +554,7 @@ export default function BescanvisPage() {
                               <EstatBadge estat={b.estat} />
                             </TableCell>
                             <TableCell className="text-xs">
-                              {b.comercNom ?? (
-                                <span className="text-muted-foreground">—</span>
-                              )}
+                              {b.comercNom ?? <span className="text-muted-foreground">—</span>}
                             </TableCell>
                             <TableCell className="text-xs text-muted-foreground">
                               {formatDate(b.dataUs ?? b.dataLliurament, lang)}
@@ -692,9 +691,7 @@ export default function BescanvisPage() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{t("bescanvis.confirmCancel.title")}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t("bescanvis.confirmCancel.body")}
-            </AlertDialogDescription>
+            <AlertDialogDescription>{t("bescanvis.confirmCancel.body")}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
@@ -721,9 +718,7 @@ function EmptyState() {
         <Ticket className="h-6 w-6" />
       </div>
       <h3 className="text-base font-semibold">{t("bescanvis.empty.title")}</h3>
-      <p className="mt-1 max-w-md text-sm text-muted-foreground">
-        {t("bescanvis.empty.subtitle")}
-      </p>
+      <p className="mt-1 max-w-md text-sm text-muted-foreground">{t("bescanvis.empty.subtitle")}</p>
     </div>
   );
 }
@@ -731,9 +726,7 @@ function EmptyState() {
 function KpiTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1 rounded-lg border bg-card p-4">
-      <span className="text-xs uppercase tracking-wide text-muted-foreground">
-        {label}
-      </span>
+      <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
       <span className="text-2xl font-bold tabular-nums text-km0-blue-800">{value}</span>
     </div>
   );
@@ -784,11 +777,7 @@ function BescanviDetail({
             <SheetTitle>{b.recompensaNom}</SheetTitle>
             <SheetDescription>
               {b.usuariNom} ·{" "}
-              {t(
-                b.flux === "val_qr"
-                  ? "bescanvis.flux.val_qr"
-                  : "bescanvis.flux.lliurament",
-              )}
+              {t(b.flux === "val_qr" ? "bescanvis.flux.val_qr" : "bescanvis.flux.lliurament")}
             </SheetDescription>
           </div>
         </div>
@@ -818,7 +807,11 @@ function BescanviDetail({
           <section className="flex flex-col gap-3 rounded-lg border bg-card p-4">
             <div className="flex items-center gap-3">
               <div className="grid h-14 w-14 place-items-center rounded-lg bg-km0-blue-50 text-km0-blue-700">
-                {b.qrGenerat ? <QrCode className="h-8 w-8" /> : <QrCode className="h-8 w-8 opacity-30" />}
+                {b.qrGenerat ? (
+                  <QrCode className="h-8 w-8" />
+                ) : (
+                  <QrCode className="h-8 w-8 opacity-30" />
+                )}
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold">
@@ -839,17 +832,34 @@ function BescanviDetail({
                 label={t("bescanvis.detall.dataUs")}
                 value={formatDateTime(b.dataUs, lang)}
               />
-              <InfoRow
-                label={t("bescanvis.detall.importAplicat")}
-                value={b.importAplicat ?? "—"}
-              />
+              <InfoRow label={t("bescanvis.detall.importAplicat")} value={b.importAplicat ?? "—"} />
             </div>
-            <p className="text-xs italic text-muted-foreground">
-              {t("bescanvis.detall.valNote")}
-            </p>
+            <p className="text-xs italic text-muted-foreground">{t("bescanvis.detall.valNote")}</p>
           </section>
         ) : (
           <section className="flex flex-col gap-3 rounded-lg border bg-card p-4">
+            {b.enviamentNom || b.enviamentAdreca || b.enviamentTalla || b.enviamentTelefon ? (
+              <div className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
+                {b.enviamentNom ? (
+                  <InfoRow label={t("bescanvis.detall.enviamentNom")} value={b.enviamentNom} />
+                ) : null}
+                {b.enviamentAdreca ? (
+                  <InfoRow
+                    label={t("bescanvis.detall.enviamentAdreca")}
+                    value={b.enviamentAdreca}
+                  />
+                ) : null}
+                {b.enviamentTalla ? (
+                  <InfoRow label={t("bescanvis.detall.enviamentTalla")} value={b.enviamentTalla} />
+                ) : null}
+                {b.enviamentTelefon ? (
+                  <InfoRow
+                    label={t("bescanvis.detall.enviamentTelefon")}
+                    value={b.enviamentTelefon}
+                  />
+                ) : null}
+              </div>
+            ) : null}
             <InfoRow
               label={t("bescanvis.detall.dataLliurament")}
               value={formatDateTime(b.dataLliurament, lang)}
@@ -869,15 +879,8 @@ function BescanviDetail({
                   />
                 </div>
                 {nextEstat ? (
-                  <Button
-                    type="button"
-                    onClick={() => onAdvance(nextEstat)}
-                    disabled={busy}
-                  >
-                    {t("bescanvis.detall.advance").replace(
-                      "{estat}",
-                      t(estatKey(nextEstat)),
-                    )}
+                  <Button type="button" onClick={() => onAdvance(nextEstat)} disabled={busy}>
+                    {t("bescanvis.detall.advance").replace("{estat}", t(estatKey(nextEstat)))}
                   </Button>
                 ) : null}
               </>
@@ -901,10 +904,7 @@ function BescanviDetail({
                   label={t("bescanvis.detall.dataPagament")}
                   value={formatDateTime(b.dataPagament, lang)}
                 />
-                <InfoRow
-                  label={t("bescanvis.detall.pagamentId")}
-                  value={b.pagamentId ?? "—"}
-                />
+                <InfoRow label={t("bescanvis.detall.pagamentId")} value={b.pagamentId ?? "—"} />
               </div>
             ) : null}
           </section>
@@ -919,9 +919,7 @@ function BescanviDetail({
       {!isFinal ? (
         <div className="flex justify-end border-t pt-4">
           <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>
-            {b.flux === "val_qr"
-              ? t("bescanvis.detall.cancelVal")
-              : t("bescanvis.detall.cancel")}
+            {b.flux === "val_qr" ? t("bescanvis.detall.cancelVal") : t("bescanvis.detall.cancel")}
           </Button>
         </div>
       ) : null}
@@ -932,9 +930,7 @@ function BescanviDetail({
 function InfoTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1 rounded-lg border bg-card p-3">
-      <span className="text-[10px] uppercase tracking-wide text-muted-foreground">
-        {label}
-      </span>
+      <span className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</span>
       <span className="text-sm font-semibold text-km0-blue-800">{value}</span>
     </div>
   );
@@ -965,13 +961,9 @@ function HistorialList({ b, lang }: { b: Bescanvi; lang: string }) {
         <li key={`${h.estat}-${h.data}-${i}`} className="flex flex-col gap-1 px-3 py-2.5">
           <div className="flex items-center justify-between gap-2">
             <EstatBadge estat={h.estat} />
-            <span className="text-xs text-muted-foreground">
-              {formatDateTime(h.data, lang)}
-            </span>
+            <span className="text-xs text-muted-foreground">{formatDateTime(h.data, lang)}</span>
           </div>
-          {h.nota ? (
-            <p className="text-xs italic text-muted-foreground">{h.nota}</p>
-          ) : null}
+          {h.nota ? <p className="text-xs italic text-muted-foreground">{h.nota}</p> : null}
         </li>
       ))}
     </ul>
@@ -1023,10 +1015,7 @@ function PagamentsTab({ lang }: { lang: string }) {
     <div className="flex flex-col gap-6">
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <KpiTile label={t("pagaments.kpi.pendent")} value={formatEuro(totalPendent, lang)} />
-        <KpiTile
-          label={t("pagaments.kpi.comercos")}
-          value={String(comercosAmbDeute)}
-        />
+        <KpiTile label={t("pagaments.kpi.comercos")} value={String(comercosAmbDeute)} />
         <KpiTile label={t("pagaments.kpi.pagatMes")} value={formatEuro(pagatMes, lang)} />
       </section>
 
@@ -1049,21 +1038,15 @@ function PagamentsTab({ lang }: { lang: string }) {
                 <TableRow>
                   <TableHead>{t("pagaments.col.comerc")}</TableHead>
                   <TableHead className="text-right">{t("pagaments.col.pendents")}</TableHead>
-                  <TableHead className="text-right">
-                    {t("pagaments.col.importPendent")}
-                  </TableHead>
-                  <TableHead className="text-right">
-                    {t("pagaments.col.importPagat")}
-                  </TableHead>
+                  <TableHead className="text-right">{t("pagaments.col.importPendent")}</TableHead>
+                  <TableHead className="text-right">{t("pagaments.col.importPagat")}</TableHead>
                   <TableHead className="text-right">{t("pagaments.col.accions")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {deutes.map((d) => (
                   <TableRow key={d.comercId}>
-                    <TableCell className="font-semibold text-km0-blue-800">
-                      {d.comercNom}
-                    </TableCell>
+                    <TableCell className="font-semibold text-km0-blue-800">{d.comercNom}</TableCell>
                     <TableCell className="text-right tabular-nums">
                       {d.nBescanvisPendents}
                     </TableCell>
@@ -1274,7 +1257,8 @@ function LiquidacioSheet({
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">{b.recompensaNom}</p>
                     <p className="truncate text-xs text-muted-foreground">
-                      <span className="font-mono">{formatRef(b.id)}</span> · {b.usuariNom} · {formatDateTime(b.dataUs, lang)}
+                      <span className="font-mono">{formatRef(b.id)}</span> · {b.usuariNom} ·{" "}
+                      {formatDateTime(b.dataUs, lang)}
                     </p>
                   </div>
                   <span className="text-sm font-semibold tabular-nums text-km0-blue-800">
@@ -1319,10 +1303,7 @@ function LiquidacioSheet({
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {t("pagaments.sheet.pagamentDe").replace(
-                      "{n}",
-                      String(p.bescanviIds.length),
-                    )}
+                    {t("pagaments.sheet.pagamentDe").replace("{n}", String(p.bescanviIds.length))}
                     {p.nota ? ` · ${p.nota}` : ""}
                   </p>
                 </li>
@@ -1406,10 +1387,7 @@ function LliuramentsTab({
     onError: () => toast.error(t("bescanvis.toast.error")),
   });
 
-  const lliuraments = useMemo(
-    () => bescanvis.filter((b) => b.flux === "lliurament"),
-    [bescanvis],
-  );
+  const lliuraments = useMemo(() => bescanvis.filter((b) => b.flux === "lliurament"), [bescanvis]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -1431,16 +1409,12 @@ function LliuramentsTab({
 
   const kpiPerPreparar = useMemo(
     () =>
-      lliuraments.filter(
-        (b) => b.estat === "solicitat" || b.estat === "pendent_preparacio",
-      ).length,
+      lliuraments.filter((b) => b.estat === "solicitat" || b.estat === "pendent_preparacio").length,
     [lliuraments],
   );
   const kpiPerEntregar = useMemo(
     () =>
-      lliuraments.filter(
-        (b) => b.estat === "preparat" || b.estat === "pendent_recollida",
-      ).length,
+      lliuraments.filter((b) => b.estat === "preparat" || b.estat === "pendent_recollida").length,
     [lliuraments],
   );
   const kpiEntregatsMes = useMemo(() => {
@@ -1452,8 +1426,7 @@ function LliuramentsTab({
     }).length;
   }, [lliuraments]);
 
-  const filtresActius =
-    !!query || tipus !== "tots" || estat !== "tots" || !!desde || !!fins;
+  const filtresActius = !!query || tipus !== "tots" || estat !== "tots" || !!desde || !!fins;
 
   function clearFilters() {
     setQuery("");
@@ -1499,23 +1472,12 @@ function LliuramentsTab({
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="max-w-3xl text-sm text-muted-foreground">
-        {t("lliuraments.subtitle")}
-      </p>
+      <p className="max-w-3xl text-sm text-muted-foreground">{t("lliuraments.subtitle")}</p>
 
       <section className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <KpiTile
-          label={t("lliuraments.kpi.perPreparar")}
-          value={String(kpiPerPreparar)}
-        />
-        <KpiTile
-          label={t("lliuraments.kpi.perEntregar")}
-          value={String(kpiPerEntregar)}
-        />
-        <KpiTile
-          label={t("lliuraments.kpi.entregatsMes")}
-          value={String(kpiEntregatsMes)}
-        />
+        <KpiTile label={t("lliuraments.kpi.perPreparar")} value={String(kpiPerPreparar)} />
+        <KpiTile label={t("lliuraments.kpi.perEntregar")} value={String(kpiPerEntregar)} />
+        <KpiTile label={t("lliuraments.kpi.entregatsMes")} value={String(kpiEntregatsMes)} />
       </section>
 
       <section className="flex flex-col gap-3 rounded-lg border bg-card p-4">
@@ -1613,9 +1575,7 @@ function LliuramentsTab({
                   <TableHead>{t("lliuraments.col.item")}</TableHead>
                   <TableHead>{t("bescanvis.col.dataSolicitud")}</TableHead>
                   <TableHead>{t("bescanvis.col.estat")}</TableHead>
-                  <TableHead className="text-right">
-                    {t("lliuraments.col.acciorapida")}
-                  </TableHead>
+                  <TableHead className="text-right">{t("lliuraments.col.acciorapida")}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -1657,15 +1617,10 @@ function LliuramentsTab({
                             <Button
                               type="button"
                               size="sm"
-                              onClick={() =>
-                                advanceMut.mutate({ id: b.id, estat: next })
-                              }
+                              onClick={() => advanceMut.mutate({ id: b.id, estat: next })}
                               disabled={advanceMut.isPending}
                             >
-                              {t("lliuraments.action.marcar").replace(
-                                "{estat}",
-                                t(estatKey(next)),
-                              )}
+                              {t("lliuraments.action.marcar").replace("{estat}", t(estatKey(next)))}
                             </Button>
                           ) : (
                             <Button
@@ -1727,18 +1682,10 @@ function LliuramentsTab({
                       onClick={() => advanceMut.mutate({ id: b.id, estat: next })}
                       disabled={advanceMut.isPending}
                     >
-                      {t("lliuraments.action.marcar").replace(
-                        "{estat}",
-                        t(estatKey(next)),
-                      )}
+                      {t("lliuraments.action.marcar").replace("{estat}", t(estatKey(next)))}
                     </Button>
                   ) : (
-                    <Button
-                      type="button"
-                      size="sm"
-                      variant="outline"
-                      onClick={() => onOpen(b.id)}
-                    >
+                    <Button type="button" size="sm" variant="outline" onClick={() => onOpen(b.id)}>
                       {t("lliuraments.action.veureDetall")}
                     </Button>
                   )}
